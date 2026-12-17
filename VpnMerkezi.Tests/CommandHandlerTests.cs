@@ -37,6 +37,17 @@ public class CommandHandlerTests
         Assert.Empty(called);
     }
 
+    [Fact]
+    public void Connect_AlreadyConnecting_OrBusy_DoesNotConnectAgain()
+    {
+        var connecting = P("1", "A", "T1"); connecting.State = VpnState.Connecting;
+        var busy = P("2", "B", "T2"); busy.IsBusy = true;
+        var called = new List<VpnProfile>();
+        foreach (var q in new[] { "T1", "T2" })
+            Assert.True(JsonDocument.Parse(CommandHandler.Handle(Req(q), new[] { connecting, busy }, called.Add)).RootElement.GetProperty("ok").GetBoolean());
+        Assert.Empty(called);
+    }
+
     [Theory]
     [InlineData("YOK", "not-found")]
     [InlineData("MR.DIY", "ambiguous")]

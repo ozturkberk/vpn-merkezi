@@ -119,7 +119,7 @@ public partial class App : Application
     async Task ConnectAfterFirstRefreshAsync(VpnProfile p)
     {
         await _firstRefresh; // durum okunmadan bağlı profili yeniden bağlamamak için
-        if (p.State == VpnState.Connected) return;
+        if (p.State is VpnState.Connected or VpnState.Connecting || p.IsBusy) return;
         await Manager.ConnectAsync(p, new WindowInteropHelper(_window!).EnsureHandle());
     }
 

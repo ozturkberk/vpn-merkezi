@@ -22,7 +22,8 @@ public static class CommandHandler
         var (p, err) = ProfileMatcher.Find(profiles, req.Profile);
         if (p is null) return Fail(err ?? "not-found");
 
-        if (p.State != VpnState.Connected) connect(p);
+        // Bağlı, bağlanıyor ya da işlem sürüyorsa tekrar bağlanma: 2FA'nın ortasında ikinci deneme başlatılmaz
+        if (p.State is not (VpnState.Connected or VpnState.Connecting) && !p.IsBusy) connect(p);
         return JsonSerializer.Serialize(new { ok = true, id = p.Id, name = p.Name, notes = p.Notes ?? "" }, Opts);
     }
 
