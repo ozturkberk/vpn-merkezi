@@ -1,7 +1,10 @@
 using System;
 using System.Linq;
+using System.Text.Json;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Threading;
 using VpnMerkezi.Models;
 using VpnMerkezi.Services;
@@ -26,8 +29,16 @@ public partial class App : Application
     {
         // Tek örnek: ikinci kez açılırsa var olan pencereyi öne getir
         _mutex = new Mutex(true, MutexName, out bool first);
+        string? connectArg = ConnectArg(e.Args);
         if (!first)
         {
+            if (connectArg is not null)
+            {
+                // Çalışan örneğe komutu pipe ile ilet; çıkış kodu 0 = bağlanma başlatıldı
+                string? reply = Task.Run(() => CommandPipe.SendAsync(ConnectRequest(connectArg), TimeSpan.FromSeconds(5))).GetAwaiter().GetResult();
+                Shutdown(reply is not null && reply.Contains("\"ok\":true") ? 0 : 1);
+                return;
+            }
             try { EventWaitHandle.OpenExisting(ShowEventName).Set(); } catch { }
             Shutdown();
             return;
@@ -66,7 +77,11 @@ public partial class App : Application
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
         _timer.Tick += async (_, _) => await Manager.RefreshAsync();
         _timer.Start();
-        _ = Manager.RefreshAsync();
+        _firstRefresh = Manager.RefreshAsync();
+
+        // Komut pipe'ı: --connect <profil> çalışan örneğe buradan ulaşır
+        CommandPipe.Start(line => Dispatcher.Invoke(() => HandleCommand(line)), _pipeCts.Token);
+        if (connectArg is not null) Dispatcher.BeginInvoke(() => HandleCommand(ConnectRequest(connectArg)));
 
         // Otomatik güncelleme: her açılışta hemen denetle, sonra her 4 saatte bir
         Updates.UpdateReady += info =>
@@ -83,6 +98,31 @@ public partial class App : Application
         _updateTimer.Start();
     }
 
+    readonly CancellationTokenSource _pipeCts = new();
+    Task _firstRefresh = Task.CompletedTask;
+
+    static string? ConnectArg(string[] args)
+    {
+        int i = Array.FindIndex(args, a => a.Equals("--connect", StringComparison.OrdinalIgnoreCase));
+        return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+    }
+
+    static string ConnectRequest(string profile) => JsonSerializer.Serialize(new { cmd = "connect", profile });
+
+    string HandleCommand(string line) =>
+        CommandHandler.Handle(line, Manager.Profiles.ToList(), p =>
+        {
+            ShowMain();
+            _ = ConnectAfterFirstRefreshAsync(p);
+        });
+
+    async Task ConnectAfterFirstRefreshAsync(VpnProfile p)
+    {
+        await _firstRefresh; // durum okunmadan bağlı profili yeniden bağlamamak için
+        if (p.State == VpnState.Connected) return;
+        await Manager.ConnectAsync(p, new WindowInteropHelper(_window!).EnsureHandle());
+    }
+
     public UpdateService Updates { get; } = new();
     DispatcherTimer? _updateTimer;
 
@@ -90,6 +130,7 @@ public partial class App : Application
     public void RestartToUpdate()
     {
         _exiting = true;
+        _pipeCts.Cancel();
         _timer?.Stop();
         _updateTimer?.Stop();
         try { Manager.Save(); } catch { }
@@ -110,6 +151,7 @@ public partial class App : Application
     public void ExitApp()
     {
         _exiting = true;
+        _pipeCts.Cancel();
         _timer?.Stop();
         _updateTimer?.Stop();
         _tray?.Dispose();
