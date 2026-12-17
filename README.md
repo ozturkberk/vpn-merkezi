@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/emekksn/vpn-merkezi/releases/latest/download/VpnMerkezi-win-Setup.exe"><b>⬇ İndir (Windows 10/11)</b></a>
+  <a href="https://github.com/ozturkberk/vpn-merkezi/releases/latest/download/VpnMerkezi-win-Setup.exe"><b>⬇ İndir (Windows 10/11)</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/emekksn/vpn-merkezi/releases">Tüm sürümler</a>
+  <a href="https://github.com/ozturkberk/vpn-merkezi/releases">Tüm sürümler</a>
 </p>
 
 ---
@@ -60,7 +60,7 @@ Windows 11 tarzı arayüz, **Açık / Koyu / Sistem** teması.
 
 ## Kurulum
 
-1. **[VpnMerkezi-win-Setup.exe](https://github.com/emekksn/vpn-merkezi/releases/latest/download/VpnMerkezi-win-Setup.exe)** dosyasını indirip çalıştırın.
+1. **[VpnMerkezi-win-Setup.exe](https://github.com/ozturkberk/vpn-merkezi/releases/latest/download/VpnMerkezi-win-Setup.exe)** dosyasını indirip çalıştırın.
    Yönetici izni gerekmez, .NET kurmanız gerekmez.
 2. Windows *"Bilgisayarınız korundu"* uyarısı verirse **Ek bilgi → Yine de çalıştır**'a tıklayın
    (uygulama henüz dijital olarak imzalı olmadığı için bu uyarı çıkar).

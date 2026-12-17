@@ -11,7 +11,7 @@ public static class AppInfo
     public const string Author = "Emek Kişin";
     public const int CopyrightYear = 2026;
     /// <summary>Güncellemelerin yayınlandığı herkese açık GitHub deposu.</summary>
-    public const string RepoUrl = "https://github.com/emekksn/vpn-merkezi";
+    public const string RepoUrl = "https://github.com/ozturkberk/vpn-merkezi";
 }
 
 public partial class SettingsWindow : Window
