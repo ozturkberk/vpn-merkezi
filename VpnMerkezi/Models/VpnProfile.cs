@@ -73,6 +73,11 @@ public sealed class VpnProfile : Observable
     [JsonIgnore] public string FavoriteGlyph => _favorite ? "" : "";
     public bool AutoSubmit { get; set; }
 
+    string _notes = "";
+    /// <summary>Serbest not (ör. token'ın nereden geldiği). Düz metin olarak saklanır: şifre yazılmamalı.</summary>
+    public string Notes { get => _notes; set { if (Set(ref _notes, value ?? "")) Raise(nameof(HasNotes)); } }
+    [JsonIgnore] public bool HasNotes => !string.IsNullOrWhiteSpace(_notes);
+
     // ---- Çalışma anı durumu (diske yazılmaz) ----
 
     [JsonIgnore]
@@ -137,7 +142,7 @@ public sealed class VpnProfile : Observable
     {
         Name = o.Name; Kind = o.Kind; Target = o.Target; Username = o.Username;
         ExePath = o.ExePath; Arguments = o.Arguments; AutoFill = o.AutoFill; AutoSubmit = o.AutoSubmit;
-        IsFavorite = o.IsFavorite;
+        IsFavorite = o.IsFavorite; Notes = o.Notes;
     }
 
     public VpnProfile Clone()
