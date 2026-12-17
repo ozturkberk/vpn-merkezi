@@ -40,6 +40,12 @@
             <CheckBox x:Name="DeletePwdBox" Content="Kayıtlı şifreyi sil" Margin="0,6,0,0"/>
         </StackPanel>
 
+        <StackPanel>
+            <TextBlock Text="Not" Margin="0,12,0,4"/>
+            <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60" VerticalScrollBarVisibility="Auto"/>
+            <TextBlock Text="Token/2FA kodunun nereden geldiği gibi bilgiler. Şifre yazmayın." FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        </StackPanel>
+
         <StackPanel x:Name="FillPanel" Margin="0,14,0,0">
             <CheckBox x:Name="AutoFillBox" Content="Program açılınca kullanıcı adı ve şifreyi otomatik doldurmayı dene"/>
             <CheckBox x:Name="AutoSubmitBox" Content="Doldurduktan sonra Bağlan düğmesine de bas" Margin="0,6,0,0"/>

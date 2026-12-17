@@ -162,6 +162,9 @@
                             <TextBlock Text="&#xE192;" FontFamily="{StaticResource IconFont}" FontSize="11"
                                        Opacity="0.5" Margin="8,3,0,0" ToolTip="Şifre kayıtlı"
                                        Visibility="{Binding HasPassword, Converter={StaticResource BoolToVis}}"/>
+                            <TextBlock Text="&#xE70B;" FontFamily="{StaticResource IconFont}" FontSize="11"
+                                       Opacity="0.5" Margin="6,3,0,0" ToolTip="{Binding Notes}"
+                                       Visibility="{Binding HasNotes, Converter={StaticResource BoolToVis}}"/>
                         </StackPanel>
                         <TextBlock Text="{Binding Detail}" Style="{StaticResource DetailText}"/>
                     </StackPanel>

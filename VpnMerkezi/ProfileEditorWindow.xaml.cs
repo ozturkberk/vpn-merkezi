@@ -33,6 +33,7 @@ public partial class ProfileEditorWindow : Window
         ExeBox.Text = profile.ExePath;
         ArgsBox.Text = profile.Arguments;
         UserBox.Text = profile.Username;
+        NotesBox.Text = profile.Notes;
         AutoFillBox.IsChecked = profile.AutoFill;
         AutoSubmitBox.IsChecked = profile.AutoSubmit;
 
@@ -136,6 +137,7 @@ public partial class ProfileEditorWindow : Window
         _p.Username = k == VpnKind.WireGuard ? "" : UserBox.Text.Trim();
         _p.AutoFill = AutoFillBox.IsChecked == true;
         _p.AutoSubmit = AutoSubmitBox.IsChecked == true;
+        _p.Notes = NotesBox.Text.Trim();
 
         try
         {
